@@ -36,7 +36,7 @@ const fallback = {
     alt: "Trener Gabrijel u teretani, prekriženih ruku",
     // na širokim ekranima (34" 21:9) fotka se reže gore i dolje; glava je pri
     // vrhu, pa sidro ide skroz gore i rez ide na pozadinu ispod kartice brojki
-    position: "62% 5%",
+    position: "62% 11%",
   }, // 10
   programGym: {
     src: "/images/program-gym.jpg",
