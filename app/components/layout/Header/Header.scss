@@ -42,7 +42,8 @@
   display: flex;
   gap: 1.75rem;
 
-  a {
+  a,
+  &__btn {
     @include caps;
     position: relative;
     padding: 0.5rem 0;
@@ -64,7 +65,8 @@
     }
 
     &:hover,
-    &[aria-current="page"] {
+    &[aria-current="page"],
+    &.is-current {
       color: var(--text);
 
       &::after {
@@ -74,8 +76,160 @@
     }
   }
 
+  // "Usluge" otvara izbornik usluga; strelica se okrene dok je otvoren
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    .ic {
+      width: 0.875rem;
+      height: 0.875rem;
+      transition: transform 0.35s var(--ease);
+    }
+
+    &[aria-expanded="true"] {
+      color: var(--text);
+
+      .ic {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
   @include below(nav) {
     display: none;
+  }
+}
+
+// Izbornik usluga: traka ispod headera, tri usluge u redu (mobitel: jedna ispod druge)
+.drop {
+  border-top: 1px solid var(--line);
+  animation: dropIn 0.35s var(--ease) both;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    margin: 0 auto;
+    padding-block: clamp(1.25rem, 3vh, 2rem);
+    list-style: none;
+
+    @include below(tablet) {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 0.5rem 1rem;
+    }
+  }
+}
+
+.dcard {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.5rem 0;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &__img {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    // isti kosi rez kao kartice usluga na početnoj
+    clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.08) brightness(0.7);
+      transition: filter 0.5s var(--ease), transform 0.8s var(--ease);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    @include caps(0.9375rem, 0.08em);
+    font-weight: 600;
+
+    // kosi lime potez iz znaka: samo uz trenutnu uslugu
+    &::before {
+      content: "";
+      width: 0.35rem;
+      height: 0.8rem;
+      background: var(--accent);
+      transform: skewX(-30deg) scaleY(0);
+      transition: transform 0.35s cubic-bezier(0.28, 1.68, 0.52, 1);
+    }
+  }
+
+  &__txt {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  > .ic {
+    color: var(--faint);
+    transition: transform 0.35s var(--ease), color 0.25s;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    .dcard__img img {
+      filter: grayscale(0.2) contrast(1.02) brightness(0.95);
+    }
+  }
+
+  &:hover > .ic {
+    color: var(--text);
+    transform: translateX(3px);
+  }
+
+  &[aria-current="page"] .dcard__name::before {
+    transform: skewX(-30deg) scaleY(1);
+  }
+
+  @include below(tablet) {
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+
+    li:last-child > & {
+      border-bottom: 0;
+    }
+
+    &__txt {
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -103,12 +257,17 @@
   display: flex;
   flex-direction: column;
   padding: calc(var(--hdr) + 2rem) var(--gutter) 2rem;
+  overflow-y: auto;
   background: var(--bg);
   animation: fade 0.35s var(--ease) both;
 
-  a {
-    padding: 0.35rem 0;
+  &__item {
     border-bottom: 1px solid var(--line);
+  }
+
+  &__item > a {
+    display: block;
+    padding: 0.35rem 0;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(2.25rem, 10vw, 3.5rem);
@@ -117,5 +276,46 @@
     text-transform: uppercase;
     text-decoration: none;
     color: var(--text);
+  }
+}
+
+// tri usluge ispod stavke "Usluge" u mobilnom izborniku
+.mnav__sub {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.25rem 0 0.9rem;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    @include caps(0.875rem, 0.1em);
+    color: var(--muted);
+    text-decoration: none;
+
+    &::before {
+      content: "";
+      width: 0.3rem;
+      height: 0.7rem;
+      background: var(--accent);
+      transform: skewX(-30deg) scaleY(0);
+    }
+
+    &[aria-current="page"] {
+      color: var(--text);
+
+      &::before {
+        transform: skewX(-30deg) scaleY(1);
+      }
+    }
+  }
+}
+
+@include reduced-motion {
+  .drop {
+    animation: none;
   }
 }

@@ -18,13 +18,13 @@ export type NavItem = {
 /** Ciljana skupina koju posjetitelj odabere; ista vrijednost ide u ?za= parametar. */
 export type Audience = "djeca" | "sportasi" | "rehab";
 
-/** "Tko sam ja?": isti blok na početnoj, /o-meni i stranicama skupina (rehabilitacija ima svoju inačicu). */
+/** "Tko sam ja?": isti blok na početnoj i stranicama usluga (rehabilitacija ima svoju inačicu). */
 export type TrainerIntro = {
   bio: string;
   /** citat preko ruba fotke, dva retka */
   quote: [string, string];
-  /** podnaslov iznad dvije točke */
-  sub: string;
+  /** rečenica iznad dvije točke; drugi dio je prigušen */
+  sub: [string, string];
   points: { title: string; text: string }[];
 };
 
@@ -48,6 +48,8 @@ export type AudienceInfo = {
   photo: Photo;
   /** kartica u sekciji "Za koga je trening?" */
   card: Photo;
+  /** foto traka ispod "Tko sam ja?" na početnoj */
+  band: Photo;
   /** poster videa dok skupina nema svoj video */
   poster: Photo;
   pick: {

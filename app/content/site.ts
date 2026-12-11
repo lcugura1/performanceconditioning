@@ -20,7 +20,6 @@ export const nav: NavItem[] = [
   { to: "/", label: "Početna" },
   { to: "/usluge", label: "Usluge" },
   { to: "/programi", label: "Programi" },
-  { to: "/o-meni", label: "O meni" },
   { to: "/recenzije", label: "Recenzije" },
   { to: "/blog", label: "Blog" },
   { to: "/galerija", label: "Galerija" },
@@ -68,12 +67,13 @@ export const programs: Program[] = [
   },
 ];
 
-// "Tko sam ja?" iz Gabrijelovog dokumenta: početna, /o-meni i stranice skupina
+// "Tko sam ja?" iz Gabrijelovog dokumenta: samo početna i stranice usluga
+// (nema zasebne stranice /o-meni)
 // (rehabilitacija ima svoju inačicu u audiences.ts).
 export const trainer: TrainerIntro = {
   bio: "Magistar kineziologije, usmjeren na kondicijsku pripremu i razvoj sportskih sposobnosti. U svom radu povezujem znanstvene informacije, praktično iskustvo i individualni pristup kako bih svakom sportašu omogućio kvalitetan i dugoročan napredak.",
   quote: ["Struktura iz znanosti,", "rezultati na terenu."],
-  sub: "Znanstveno utemeljene informacije uz praktičan pristup.",
+  sub: ["Znanstveno utemeljene informacije", "uz praktičan pristup."],
   points: [
     {
       title: "Jednostavan pristup treningu",

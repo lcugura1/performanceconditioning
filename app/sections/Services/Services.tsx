@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 import { Icon } from "~/components/ui/Icon";
-import { audiencePath, audiences } from "~/content/audiences";
+import { audiences } from "~/content/audiences";
 import { contactNav } from "~/content/site";
 import type { AudienceInfo } from "~/content/types";
 import { setAudience } from "~/features/audience/useAudience";
+import { setServicesMenu, useServicesMenu } from "~/features/services-menu/servicesMenu";
+import { SERVICES_MENU_ID } from "~/components/layout/Header/ServicesMenu";
 import { BlogCard } from "./BlogCard";
 import { NewsletterForm } from "./NewsletterForm";
 import { VideoBlock } from "./VideoBlock";
@@ -15,39 +17,52 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 /**
  * Sadržaj zasebne stranice skupine (/usluge/{slug}), redom iz Gabrijelovog
  * dokumenta: naslov, fokus i za koga je; svijetla traka "za 6 mjeseci…";
- * koraci suradnje; zatim video, članak i newsletter. Linkovi gore vode na
- * stranice ostalih skupina. Posjet pamti skupinu, pa Blog i Recenzije prvo
- * prikazuju njezine članke i recenzije.
+ * koraci suradnje; zatim video, članak i newsletter. Nema drugog reda
+ * navigacije: usluga se mijenja izbornikom "Usluge" u headeru, koji otvara i
+ * gumb "Promijeni uslugu" uz oznaku. Posjet pamti skupinu, pa Blog i Recenzije
+ * prvo prikazuju njezine članke i recenzije.
  */
-export function Services({ audience: current }: { audience: AudienceInfo }) {
-  useEffect(() => setAudience(current.id), [current.id]);
+export function Services({ audience: current, remember = true }: { audience: AudienceInfo; remember?: boolean }) {
+  useEffect(() => {
+    if (remember) setAudience(current.id);
+  }, [current.id, remember]);
 
+  const menuOpen = useServicesMenu();
   const index = audiences.indexOf(current);
+
+  const toggleMenu = () => {
+    setServicesMenu(!menuOpen);
+    if (menuOpen) return;
+    // fokus na trenutnu uslugu u izborniku, da se tipkovnicom odmah bira druga
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>(`#${SERVICES_MENU_ID} [aria-current="page"]`)?.focus();
+    });
+  };
 
   return (
     <>
       <section className="svc">
         <div className="wrap">
-          <div className="svc__top">
-            <Link className="label svc__back" to="/usluge">
-              Usluge
-            </Link>
-            <nav className="tabs" aria-label="Skupine">
-              {audiences.map((a) => (
-                <NavLink className="tab" to={audiencePath(a)} key={a.id}>
-                  {a.short}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
-
           {/* key: prelazak na drugu skupinu ponovno pokreće ulaznu animaciju */}
           <div className="pane feat" key={current.id}>
             <div className="feat__copy">
               <div className="feat__stack">
-                <span className="label">
-                  {num(index)} / {num(audiences.length - 1)} · {current.label}
-                </span>
+                <div className="svc__which">
+                  <span className="label">
+                    {num(index)} / {num(audiences.length - 1)} · {current.label}
+                  </span>
+                  <button
+                    className="svc__switch"
+                    type="button"
+                    aria-expanded={menuOpen}
+                    aria-controls={SERVICES_MENU_ID}
+                    data-services-toggle
+                    onClick={toggleMenu}
+                  >
+                    Promijeni uslugu
+                    <Icon name="chevronDown" />
+                  </button>
+                </div>
                 <h1 className="disp feat__h">
                   {current.title.map((line, i) => (
                     <span key={line}>

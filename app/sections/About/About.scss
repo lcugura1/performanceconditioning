@@ -1,58 +1,80 @@
+// "Tko sam ja?": veliki naslov + uvod, portret s citatom i potpisom, dva principa.
+// Desktop: cijela sekcija stane u ekran ispod headera. Portret je 4:5 i visok
+// koliko ostane nakon naslova, razmaka i potpisa (--ph), pa se ne skrola.
 .about {
-  padding-block: clamp(2.5rem, 6vh, 4.5rem);
+  --pad: clamp(1.5rem, 5svh, 4rem); // isto kao fits-screen
+  --gap: clamp(1.25rem, 3svh, 2.5rem);
+  // naslov: 9vw na 1440px (cqi zbog ultrawidea), ali i po visini ekrana
+  --h: clamp(3rem, min(9.78cqi, 11svh), 10rem);
+  // 1.72 = dva retka naslova (line-height .86), 3.5rem = potpis ispod fotke;
+  // 50cqi: fotka ne šira od ~40 % okvira
+  --ph: clamp(15rem, min(100svh - var(--hdr) - 2 * var(--pad) - 1.72 * var(--h) - 2 * var(--gap) - 3.5rem, 50cqi), 48rem);
+
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 10vh, 6rem);
+  border-top: 1px solid var(--line);
   @include fits-screen;
 
-  &__grid {
+  // vrh: naslov lijevo, uvod desno, tanka linija ispod
+  &__top {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3.5fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(2rem, 4vw, 4rem);
-    align-items: center;
-
-    @include below(nav) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
+    align-items: end;
+    padding-bottom: var(--gap);
+    margin-bottom: var(--gap);
+    border-bottom: 1px solid var(--line);
 
     @include below(tablet) {
       grid-template-columns: 1fr;
     }
   }
 
-  &__main {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1rem, 2.5svh, 1.5rem);
+  &__h {
+    font-size: var(--h);
+  }
 
-    p {
-      max-width: 30rem;
-      margin: 0;
-      color: #d9d9d7;
-      font-size: clamp(1.0625rem, 1.4vw, 1.3rem);
-      line-height: 1.55;
+  &__lead {
+    max-width: 34rem;
+    margin: 0;
+    color: #d9d9d7;
+    font-size: clamp(1.0625rem, 1.4vw, 1.3rem);
+    line-height: 1.55;
+
+    strong {
+      color: var(--text);
+      font-weight: 500;
     }
   }
 
-  &__where {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line-2);
+  // lijevi stupac je širok koliko portret
+  &__grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: start;
+
+    @include below(tablet) {
+      grid-template-columns: 1fr;
+    }
   }
 
-  // Portret s citatom kao etiketom koja prelazi lijevi rub fotke
+  // portret u boji, bez hovera; citat izlazi desno preko ruba
   &__fig {
     position: relative;
+    width: calc(var(--ph) * 0.8);
     margin: 0;
 
-    @include below(nav) {
-      grid-row: span 2;
+    @include below(tablet) {
+      width: auto;
+      max-width: 26rem;
     }
   }
 
   &__photo {
     overflow: hidden;
     aspect-ratio: 4 / 5;
-    // desktop: visina iz ekrana, da sekcija stane bez skrolanja
-    max-height: calc(100svh - var(--hdr) - 4rem);
-    margin-left: auto;
-    // odrezani kutovi (gore lijevo, dolje desno)
     clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
 
     img {
@@ -64,54 +86,100 @@
 
   &__quote {
     position: absolute;
-    left: clamp(-2.5rem, -3vw, -1rem);
-    bottom: 12%;
-    max-width: 85%;
-    padding: 1rem 1.25rem;
+    right: -1.5rem;
+    bottom: 14%;
+    max-width: 90%;
+    margin: 0;
+    padding: 1.1rem 1.25rem 1rem;
     background: var(--paper);
     color: var(--ink);
-    font: 600 clamp(0.95rem, 1.3vw, 1.2rem)/1.2 var(--font-sans);
-    letter-spacing: -0.005em;
-    text-transform: uppercase;
     box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.6);
 
     @include below(tablet) {
-      left: -0.5rem;
+      right: -0.75rem;
+    }
+
+    // raste s portretom (--ph), da na niskom ekranu ne prekrije pola fotke
+    p {
+      margin: 0;
+      font: 600 clamp(0.875rem, var(--ph) * 0.036, 1.2rem)/1.2 var(--font-sans);
+      text-transform: uppercase;
+    }
+
+    footer {
+      @include label(0.6875rem);
+      margin-top: 0.75rem;
+      color: #55554f;
+      white-space: nowrap;
+    }
+  }
+
+  &__sig {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: calc(var(--ph) * 0.8);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-2);
+
+    @include below(tablet) {
+      width: auto;
+      max-width: 26rem;
+    }
+
+    strong {
+      font: 800 1.25rem/1 var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .label {
+      color: var(--muted);
     }
   }
 
   &__side {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: clamp(1.5rem, 4svh, 3rem);
+  }
 
-    > .label {
-      margin: 0;
+  &__kick {
+    max-width: 30rem;
+    margin: 0;
+    font: 500 clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--font-sans);
+    letter-spacing: -0.01em;
+
+    span {
       color: var(--muted);
-      line-height: 1.5;
     }
   }
 
-  &__main .ulink {
-    align-self: flex-start;
-  }
-
   &__points {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
     margin: 0;
     padding: 0;
     list-style: none;
 
+    // dva stupca sve do tableta: u jednom stupcu tekst bi bio viši od portreta
+    @include below(tablet) {
+      grid-template-columns: 1fr;
+    }
+
     li {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      padding-block: clamp(1rem, 3svh, 1.75rem);
-      border-top: 1px solid var(--line);
+      gap: 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-2);
+      transition: border-color 0.4s;
 
-      &:last-child {
-        border-bottom: 1px solid var(--line);
+      &:hover {
+        border-color: var(--text);
       }
     }
 
@@ -132,10 +200,20 @@
   &__n {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 2rem;
+    font-size: 3rem;
     line-height: 1;
     letter-spacing: -0.04em;
     color: transparent;
     -webkit-text-stroke: 1px var(--muted);
+    transition: -webkit-text-stroke-color 0.4s;
+  }
+
+  &__points li:hover &__n {
+    -webkit-text-stroke-color: var(--text);
+  }
+
+  // iza foto traka kosi rub je granica, linija ne treba
+  .bands + & {
+    border-top: 0;
   }
 }

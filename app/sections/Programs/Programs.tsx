@@ -1,7 +1,6 @@
 import { Fragment } from "react";
-import { Link } from "react-router";
 import { Icon } from "~/components/ui/Icon";
-import { contactNav, programs, programsTitle } from "~/content/site";
+import { programs, programsTitle } from "~/content/site";
 import { cx } from "~/lib/cx";
 import "./Programs.scss";
 
@@ -55,10 +54,11 @@ export function Programs({ as: Title = "h2" }: Props) {
                 <span className="pcard__tag">{p.tag}</span>
               </div>
               <p>{p.text}</p>
-              <Link className="ulink" to={contactNav.to}>
+              {/* kontakt je na dnu iste stranice (početna i /programi) */}
+              <a className="ulink" href="#kontakt">
                 Saznaj više
-                <Icon name="arrowUpRight" />
-              </Link>
+                <Icon name="arrowDown" />
+              </a>
             </div>
           </article>
         ))}

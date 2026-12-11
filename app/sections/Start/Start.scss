@@ -116,3 +116,24 @@
     border-color: var(--accent);
   }
 }
+
+// "Ostale usluge" na dnu stranice usluge: dvije kartice, naslov lijevo i manji
+.start--more {
+  border-top: 1px solid var(--line);
+
+  .start__head {
+    text-align: left;
+
+    .disp {
+      font-size: clamp(2.75rem, min(7cqi, 8svh), 6.5rem);
+    }
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include below(tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+}

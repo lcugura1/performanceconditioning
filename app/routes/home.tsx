@@ -1,10 +1,10 @@
 import { pageMeta } from "~/lib/meta";
 import { About } from "~/sections/About/About";
+import { Bands } from "~/sections/Bands/Bands";
 import { Contact } from "~/sections/Contact/Contact";
 import { Hero } from "~/sections/Hero/Hero";
 import { Programs } from "~/sections/Programs/Programs";
 import { Reviews } from "~/sections/Reviews/Reviews";
-import { Start } from "~/sections/Start/Start";
 
 export const meta = () =>
   pageMeta(
@@ -13,15 +13,15 @@ export const meta = () =>
   );
 
 /**
- * Početna: tko, za koga, tko sam ja, kako (uživo/online), što kažu, javi se.
+ * Početna: tko, za koga (foto trake), tko sam ja, kako (uživo/online), što kažu, javi se.
  * Svaka sekcija vodi dalje na svoju stranicu.
  */
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Start />
-      <About more />
+      <Bands />
+      <About />
       <Programs />
       <Reviews />
       <Contact />

@@ -1,133 +1,458 @@
-.foot {
+// Podnožje iz handoffa (design/performance-conditioning-footer.zip).
+// Desktop (iznad 820px): 12 stupaca, logo | pločice, kontakt | navigacija,
+// dno, veliki natpis "PERFORMANCE" odrezan donjim rubom.
+// Mobitel (820px i manje): sve u stupcu, natpis kao SVG u dva retka.
+
+.ft {
+  overflow: hidden;
   border-top: 1px solid var(--line);
   background: var(--bg);
 
   &__in {
+    padding-top: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+
+  // ---------- gornji red ----------
+  &__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  &__brand {
+    grid-column: 1 / span 5;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 1.25rem;
-    padding-block: clamp(2.5rem, 6vh, 4rem) clamp(1.5rem, 4vh, 2.5rem);
-    text-align: center;
+
+    .logo__mark {
+      height: 2.125rem;
+    }
+
+    .logo__word {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+    }
+
+    p {
+      max-width: 22rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
   }
 
-  &__sub {
-    margin: -0.5rem 0 0;
-    color: var(--faint);
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
+  &__tiles {
+    grid-column: 7 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
-  // jedan red linkova velikim slovima
-  &__nav,
-  &__social {
+  // vitki gumbi: naziv lijevo, strelica desno
+  &__tile {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1.75rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.5rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--line-2);
+    border-radius: 0.875rem;
+    color: var(--text);
+    @include caps(0.75rem, 0.14em);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+    .ic {
+      order: 1;
+      transition: transform 0.35s var(--ease);
+    }
+
+    &:hover {
+      border-color: var(--text);
+      color: var(--text);
+
+      .ic {
+        transform: translate(3px, -3px);
+      }
+    }
+
+    &--main,
+    &--main:hover {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--ink);
+    }
+
+    &--main:hover {
+      background: #fff;
+    }
   }
 
-  &__nav a {
-    @include caps;
-    color: var(--muted);
+  // ---------- kontakt i navigacija ----------
+  &__mid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    margin-top: 4rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  // redci kontakta i navigacije iste visine (2.75rem), pa su u ravnini
+  &__contact {
+    grid-column: 1 / span 5;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) 1.125rem;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
     text-decoration: none;
 
     &:hover {
       color: var(--text);
     }
+
+    b {
+      font-weight: 400;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .ic {
+      color: var(--faint);
+      transition: transform 0.35s var(--ease), color 0.3s;
+    }
+
+    &:hover .ic {
+      color: var(--text);
+      transform: translate(3px, -3px);
+    }
   }
 
-  &__contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 1.5rem;
-    font-size: 0.875rem;
-    color: #d4d4d2;
+  &__nav {
+    grid-column: 7 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: 1.5rem;
 
     a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      @include caps(0.8125rem, 0.12em);
       text-decoration: none;
+      transition: color 0.2s;
 
       &:hover {
-        text-decoration: underline;
+        color: var(--text);
       }
     }
   }
 
-  // mreže: Archivo, podcrtano, lime na hover (kao u dizajnu kontakta)
-  &__social a {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.125rem;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
+  // hover kao u headeru: tekst posvijetli, linija ispod teksta raste slijeva
+  &__navname {
+    position: relative;
+    padding: 0.5rem 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease);
+    }
+  }
+
+  &__nav a:hover &__navname::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  &__navtop {
+    display: none;
+  }
+
+  // ---------- dno ----------
+  &__legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  &__up {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  // okrugli gumb sa strelicom (desktop: dolje desno; mobitel: gore desno)
+  &__up--bottom,
+  &__up--round {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s;
 
     &:hover {
-      color: var(--text);
-      text-decoration-color: var(--accent);
+      background: var(--text);
+      color: var(--ink);
     }
   }
 
-  &__legal {
-    width: 100%;
-    margin: 0.5rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    color: var(--faint);
-    font-size: 0.75rem;
+  &__up--round {
+    display: none;
   }
 
-  // Mobitel (u stilu podnožja iz redizajna): poravnato lijevo, kontakt pa
-  // navigacija u dva stupca, mreže velikim slovima jedna ispod druge
-  @include below(phone) {
+  // veliki natpis: mjeri se prema širini sadržaja (.wrap je container),
+  // donji dio odrezan rubom podnožja
+  // zadnji element: donji dio odrezan rubom podnožja
+  &__word {
+    margin-top: 2.5rem;
+    margin-bottom: -0.2em;
+    font-family: var(--font-display);
+    font-weight: 900;
+    // "PERFORMANCE" je 7,98em širok: 12,5cqi = točno širina sadržaja
+    font-size: 12.5cqi;
+    line-height: 0.8;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #1b1b1a;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  &__svgword {
+    display: none;
+  }
+
+  // ---------- mobitel i tablet ----------
+  @include below(tablet) {
     &__in {
-      display: grid;
-      grid-template-columns: 1fr;
-      justify-items: start;
-      gap: 2rem;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      padding-top: 2.75rem;
     }
 
-    &__sub {
-      margin-top: -1.25rem;
+    &__head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 2.25rem;
+    }
+
+    &__brand {
+      grid-column: 1;
+      gap: 0.875rem;
+
+      .logo__mark {
+        height: 1.875rem;
+      }
+
+      .logo__word {
+        // logo u podnožju ostaje s riječima i na mobitelu
+        display: inline;
+        font-size: 0.6875rem;
+        letter-spacing: 0.26em;
+      }
+
+      p {
+        max-width: 15rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+    }
+
+    &__up--round {
+      grid-column: 2;
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+    }
+
+    &__tiles {
+      grid-column: 1 / -1;
+      gap: 0.5rem;
+    }
+
+    &__tile {
+      height: 3.25rem;
+      padding: 0 0.875rem;
+      border-radius: 0.75rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+
+      .ic {
+        width: 0.9rem;
+        height: 0.9rem;
+      }
+
+      // mobitel: tri uska gumba, nema mjesta za strelicu uz "Instagram"
+      @include below(phone) {
+        justify-content: center;
+        padding: 0 0.5rem;
+        letter-spacing: 0.08em;
+
+        .ic {
+          display: none;
+        }
+      }
+    }
+
+    &__mid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
     }
 
     &__contact {
-      order: 1;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.9375rem;
+      border-top: 1px solid var(--line);
     }
 
+    &__row {
+      grid-template-columns: 4.5rem minmax(0, 1fr) 1rem;
+      gap: 0.75rem;
+      min-height: 3.75rem;
+      padding: 0.875rem 0;
+
+      b {
+        font-size: 0.9375rem;
+        line-height: 1.35;
+      }
+
+      .ic {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    // navigacija: dva stupca kartica, broj i strelica gore, naziv dolje
     &__nav {
-      order: 2;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      justify-content: start;
-      width: 100%;
-      gap: 0.85rem 1.5rem;
-    }
-
-    &__social {
-      order: 3;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.35rem;
+      column-gap: 0;
+      border-top: 1px solid var(--line);
 
       a {
-        font-size: 1.5rem;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 0.75rem;
+        min-height: 4.25rem;
+        padding: 0.75rem 0.875rem 0.75rem 0;
+        font-size: 0.875rem;
+
+        &.is-home {
+          display: none;
+        }
+
+        // drugi stupac (Početna je skrivena: neparni redni brojevi među linkovima)
+        &:nth-of-type(odd):not(.is-home) {
+          padding-left: 0.875rem;
+          border-left: 1px solid var(--line);
+        }
+
+        // zadnja preko cijele širine kad ostane sama u retku (neparan broj stavki;
+        // Početna je skrivena, pa je to parni redni broj među linkovima)
+        &:last-child:nth-of-type(even) {
+          grid-column: 1 / -1;
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        &:hover .ic {
+          color: var(--text);
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    &__navtop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+
+      .ic {
+        width: 1rem;
+        height: 1rem;
+        color: var(--faint);
+        transition: transform 0.35s var(--ease), color 0.3s;
+      }
+    }
+
+    &__n {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--faint);
+    }
+
+    // naziv ne smije biti širok kao kartica, inače linija ide do ruba
+    &__navname {
+      align-self: flex-start;
+      padding: 0 0 0.35rem;
+    }
+
+    &__svgword {
+      display: block;
+      width: calc(100% + 2 * var(--gutter));
+      height: auto;
+      // uz sam rub ekrana, zadnji element podnožja
+      margin: 0 calc(-1 * var(--gutter)) 0.75rem;
+      user-select: none;
+      pointer-events: none;
+
+      text {
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 54px;
+        fill: #1d1d1c;
       }
     }
 
     &__legal {
-      order: 4;
       margin-top: 0;
-      line-height: 1.6;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    &__up--bottom,
+    &__word {
+      display: none;
     }
   }
 }

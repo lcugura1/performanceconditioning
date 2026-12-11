@@ -7,7 +7,6 @@ export default [
     route("usluge", "routes/usluge.tsx"),
     route("usluge/:skupina", "routes/usluga.tsx"),
     route("programi", "routes/programi.tsx"),
-    route("o-meni", "routes/o-meni.tsx"),
     route("recenzije", "routes/recenzije.tsx"),
     route("blog", "routes/blog.tsx"),
     route("galerija", "routes/galerija.tsx"),

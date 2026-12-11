@@ -2,35 +2,39 @@ import { Link } from "react-router";
 import { Icon } from "~/components/ui/Icon";
 import { audiencePath, audiences } from "~/content/audiences";
 import { startHere } from "~/content/site";
+import type { Audience } from "~/content/types";
 import { setAudience, useAudience } from "~/features/audience/useAudience";
 import { cx } from "~/lib/cx";
 import "./Start.scss";
 
 type Props = {
-  /** h1 kad je sekcija glavni sadržaj stranice (/usluge) */
+  /** h1 kad je sekcija glavni sadržaj stranice */
   as?: "h1" | "h2";
+  /** "Ostale usluge" na stranici usluge: bez trenutne usluge, s drugim naslovom */
+  except?: Audience;
 };
 
 /**
  * "Za koga je trening?": tri kartice skupina, svaka vodi na zasebnu stranicu
  * skupine. Odabir se pamti (useAudience) i preslaže Blog i Recenzije.
  */
-export function Start({ as: Title = "h2" }: Props) {
+export function Start({ as: Title = "h2", except }: Props) {
   const selected = useAudience();
+  const title = except ? ["Ostale", "usluge"] : startHere.title;
 
   return (
-    <section className="start" id="za-koga">
+    <section className={cx("start", except && "start--more")} id={except ? undefined : "za-koga"}>
       <div className="wrap">
         <div className="start__head rv">
           <Title className="disp">
-            {startHere.title[0]}
+            {title[0]}
             <br />
-            {startHere.title[1]}
+            {title[1]}
           </Title>
         </div>
 
         <div className="cards">
-          {audiences.map((a, i) => (
+          {audiences.map((a, i) => a.id === except ? null : (
             <Link
               className={cx("scard rv", i > 0 && `rd${i}`, a.id === selected && "is-on")}
               to={audiencePath(a)}

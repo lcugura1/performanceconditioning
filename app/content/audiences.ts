@@ -1,5 +1,12 @@
 import { photos } from "./photos";
-import type { AudienceInfo } from "./types";
+import type { AudienceInfo, Photo } from "./types";
+
+/**
+ * Foto traka na početnoj: ista fotka kao kartica (Drive: {skupina}/kartica),
+ * ali preko cijele širine i s vlastitim rezom, jer niska traka pokaže tek
+ * ~15 % visine uspravne fotke (lice mora ostati u kadru).
+ */
+const band = (photo: Photo, position: string): Photo => ({ ...photo, sizes: "100vw", position });
 
 // Kartice "Za koga je trening?" i zasebna stranica svake skupine (/usluge/{slug}).
 // Tekstovi su iz Gabrijelovog dokumenta "Projekt WEB" (prosinac 2026.), uz
@@ -16,6 +23,7 @@ export const audiences: AudienceInfo[] = [
     lead: "Siguran razvoj atletskih temelja, rad na eksplozivnosti, brzini i motorici prilagođen dobi sportaša.",
     photo: photos.svcDjeca,
     card: photos.cardDjeca,
+    band: band(photos.cardDjeca, "center 11%"),
     poster: photos.videoDjeca,
     pick: {
       text: "Razvoj eksplozivnosti, brzine i motorike kroz kondicijski trening prilagođen dobi djeteta.",
@@ -106,6 +114,7 @@ export const audiences: AudienceInfo[] = [
     lead: "Poboljšajte fizičke sposobnosti koje čine razliku u vašem sportu.",
     photo: photos.svcSportasi,
     card: photos.cardSportasi,
+    band: band(photos.cardSportasi, "center 25%"),
     poster: photos.videoSportasi,
     pick: {
       text: "Dodatan rad na poboljšanju sportskih performansi prema zahtjevima tvog sporta i planu treninga.",
@@ -207,6 +216,7 @@ export const audiences: AudienceInfo[] = [
     lead: "Vratite se onome što volite.",
     photo: photos.svcRehab,
     card: photos.cardRehab,
+    band: band(photos.cardRehab, "center 33%"),
     poster: photos.videoRehab,
     pick: {
       text: "Uspješna rehabilitacija i siguran povratak u sportske aktivnosti nakon ozljede ili operacije.",
@@ -257,7 +267,7 @@ export const audiences: AudienceInfo[] = [
     trainer: {
       bio: "Magistar kineziologije, usmjeren na kondicijsku pripremu i razvoj sportskih sposobnosti. U svom radu povezujem znanstvene informacije, praktično iskustvo i individualni pristup kako bih svakom sportašu omogućio kvalitetan i dugoročan napredak.",
       quote: ["Povratak sportu i životu", "kroz kvalitetnu rehabilitaciju."],
-      sub: "Znanstveno utemeljen pristup prilagođen vašem oporavku.",
+      sub: ["Znanstveno utemeljen pristup", "prilagođen vašem oporavku."],
       points: [
         {
           title: "Jednostavan pristup rehabilitaciji",
@@ -304,6 +314,17 @@ export const audiences: AudienceInfo[] = [
   },
 ];
 
+/** Usluga koju /usluge prikazuje dok posjetitelj ne odabere drugu: prva u nizu. */
+export const defaultAudience = audiences[0]!;
+
 export const audienceBySlug = (slug: string | undefined) => audiences.find((a) => a.slug === slug);
+
+/** Usluga za putanju: /usluge/{slug}, a sama /usluge je zadana usluga. */
+export const audienceForPath = (pathname: string) => {
+  const path = pathname.replace(/\/+$/, "");
+  if (path === "/usluge") return defaultAudience;
+  const match = /^\/usluge\/([^/]+)$/.exec(path);
+  return match ? audienceBySlug(match[1]) : undefined;
+};
 
 export const audiencePath = (a: AudienceInfo) => `/usluge/${a.slug}`;
