@@ -1,10 +1,15 @@
 @use "abstracts" as *;
 
+// Okvir sadržaja. Na 1440px je širok kao ekran; na velikim ekranima raste do
+// 120rem (2400px na 34" ultrawideu) umjesto da ostane uzak stupac u sredini.
+// Container: naslovi unutra se mjere jedinicom cqi (širina okvira), ne vw,
+// pa ne mogu prerasti svoj stupac na širokom ekranu.
 .wrap {
   width: 100%;
-  max-width: 1400px;
+  max-width: 120rem;
   margin: 0 auto;
   padding-inline: var(--gutter);
+  container-type: inline-size;
 }
 
 // Veliki naslov (Archivo 800, velika slova)
@@ -15,7 +20,7 @@
 // Naslov sekcije (Geist 500, velika slova)
 .title {
   @include title;
-  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.25rem, 4.97cqi, 4.25rem);
 }
 
 // Sitna oznaka

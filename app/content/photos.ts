@@ -96,6 +96,9 @@ const fallback = {
   contact: {
     src: "/images/contact.jpg",
     alt: "Trener u sprintu na terenu, u protusvjetlu",
+    // okvir na širokim ekranima (do ~1.9:1) reže fotku 3:2 gore i dolje: glava je
+    // pri vrhu, pa rez ide više na tlo, a stopala ostaju u kadru
+    position: "50% 16%",
   }, // 64
   gallery1: { src: "/images/gallery-01.jpg", alt: "Trener u teretani" }, // 1
   gallery2: { src: "/images/gallery-02.jpg", alt: "Trener s medicinkom u teretani" }, // 18

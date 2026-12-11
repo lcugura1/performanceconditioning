@@ -19,15 +19,15 @@ npm run typecheck
 app/
   root.tsx                    HTML dokument, fontovi, globalni stilovi, error boundary
   routes.ts                   popis ruta
-  routes/                     stranice (home.tsx; kasnije blog)
+  routes/                     stranice: početna, usluge (+ stranica po skupini), programi, o-meni, recenzije, blog, galerija, kontakt
   components/
     layout/                   Header, Footer, Logo, SiteLayout
     ui/                       Icon, Grain (zrno preko fotke), LogoMark
-  sections/home/<Sekcija>/    sekcije početne stranice, svaka s .tsx + .scss
+  sections/<Sekcija>/         sekcije stranica, svaka s .tsx + .scss
   features/audience/          useAudience: odabrana skupina (localStorage, ?za= parametar)
   content/                    SAV tekst i fotke kao tipizirani podaci (site.ts, audiences.ts, blog.ts, photos.ts)
   hooks/                      useScrollFrame, useReveal, useInView, useCountUp
-  lib/                        cx, scroll-frame (zajednički scroll listener), scroll-to
+  lib/                        cx, scroll-frame (zajednički scroll listener)
   styles/
     abstracts/                samo Sass: breakpointi, funkcije (automatski u svakom .scss)
     base/                     CSS tokeni, reset, tipografija, scrollbar

@@ -1,8 +1,7 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { Icon } from "~/components/ui/Icon";
 import { contactNav, nav } from "~/content/site";
 import { cx } from "~/lib/cx";
-import { scrollToSection } from "~/lib/scroll-to";
 import { Logo } from "../Logo/Logo";
 import { useHeaderScroll } from "./useHeaderScroll";
 import { useMobileMenu } from "./useMobileMenu";
@@ -10,32 +9,30 @@ import "./Header.scss";
 
 const mobileNav = [...nav, contactNav];
 
-/** Proziran iznad hera, tamno staklo nakon skrola; ispod 1100px burger i izbornik preko cijelog ekrana. */
+/**
+ * Proziran na vrhu stranice, tamno staklo nakon skrola; ispod 1100px burger i
+ * izbornik preko cijelog ekrana. Svaka stavka vodi na zasebnu stranicu;
+ * NavLink trenutnoj stavci daje aria-current="page" (Header.scss).
+ */
 export function Header() {
   const solid = useHeaderScroll();
   const menu = useMobileMenu();
-
-  // Na početnoj stranici glatko skrolaj; drugdje (blog) pusti Link da navigira na /#id.
-  const goTo = (id: string) => (e: React.MouseEvent) => {
-    if (scrollToSection(id)) e.preventDefault();
-    menu.close();
-  };
 
   return (
     <>
       <header className={cx("hdr", (solid || menu.open) && "is-solid")}>
         <div className="wrap hdr__row">
-          <Logo onClick={goTo("top")} />
+          <Logo onClick={menu.close} />
 
           <nav className="nav" aria-label="Glavna navigacija">
             {nav.map((item) => (
-              <Link key={item.id} to={`/#${item.id}`} onClick={goTo(item.id)}>
+              <NavLink key={item.to} to={item.to} end={item.to === "/"}>
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
-          <Link className="pill pill--white" to={`/#${contactNav.id}`} onClick={goTo(contactNav.id)}>
+          <Link className="pill pill--white" to={contactNav.to} onClick={menu.close}>
             Javi se
           </Link>
 
@@ -56,9 +53,9 @@ export function Header() {
       {menu.open && (
         <nav className="mnav" id="mobile-menu" aria-label="Mobilni izbornik">
           {mobileNav.map((item) => (
-            <Link key={item.id} to={`/#${item.id}`} onClick={goTo(item.id)}>
+            <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={menu.close}>
               {item.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       )}

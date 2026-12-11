@@ -12,7 +12,7 @@ type LogoProps = {
 /** Znak + riječi. Boja dolazi iz `color` roditelja (npr. .hdr.on-dark). */
 export function Logo({ className, onClick }: LogoProps) {
   return (
-    <Link className={cx("logo", className)} to="/#top" onClick={onClick}>
+    <Link className={cx("logo", className)} to="/" onClick={onClick}>
       <LogoMark className="logo__mark" />
       <span className="logo__word" aria-hidden="true">
         Performance

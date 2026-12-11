@@ -6,6 +6,9 @@
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./build/client",
+    // Svaka stranica je build/client/<put>/index.html; poslužuje se na /<put>
+    // bez preusmjeravanja na /<put>/ (tako su i linkovi u navigaciji).
+    "html_handling": "drop-trailing-slash",
   },
 
   // Dok domena još pokazuje na WordPress, stranica živi na

@@ -6,8 +6,13 @@
   box-sizing: border-box;
 }
 
+// Bez scroll-behavior: smooth — svaka stavka navigacije je nova stranica i
+// mora se otvoriti na vrhu odmah, ne odskrolati do vrha.
+// Osnovna veličina raste s velikim ekranima: 16px do 1440px širine, ~17px na
+// 1920, 20px na 3440 (34" ultrawide). Sve u rem (tekst, razmaci, gumbi,
+// širina sadržaja) raste s njom, pa stranica ne ostaje sitna u sredini.
 html {
-  scroll-behavior: smooth;
+  font-size: clamp(100%, 0.2vw + 0.82rem, 125%);
   overflow-x: clip; // ne "hidden" — hidden lomi position: sticky
 }
 

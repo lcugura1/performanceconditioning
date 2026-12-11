@@ -1,0 +1,5 @@
+// Zasebne stranice (sve osim početne): sadržaj počinje ispod fiksnog headera.
+// Na početnoj je hero ispod headera namjerno, pa ona nema ovu klasu.
+.page {
+  padding-top: var(--hdr);
+}

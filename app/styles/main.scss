@@ -1,5 +1,5 @@
 // Globalni stilovi. Stilovi pojedinih komponenti i sekcija žive uz njih
-// (npr. app/sections/home/Hero/Hero.scss) i uvoze se iz .tsx datoteke.
+// (npr. app/sections/Hero/Hero.scss) i uvoze se iz .tsx datoteke.
 
 @use "base/tokens";
 @use "base/reset";
@@ -11,6 +11,7 @@
 @use "components/photo";
 @use "components/fields";
 @use "components/tag";
+@use "components/page";
 
 @use "utilities/a11y";
 @use "utilities/motion";

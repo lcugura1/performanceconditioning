@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 # Fotke s Drivea (npm run sync / npm run media), generirano
 /public/media/
 /app/content/media.json
+
+# lokalni wrangler dev
+.wrangler/

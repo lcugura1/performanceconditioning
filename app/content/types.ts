@@ -10,38 +10,62 @@ export type Photo = {
 };
 
 export type NavItem = {
-  /** id sekcije na početnoj stranici */
-  id: string;
+  /** putanja zasebne stranice */
+  to: string;
   label: string;
 };
 
 /** Ciljana skupina koju posjetitelj odabere; ista vrijednost ide u ?za= parametar. */
 export type Audience = "djeca" | "sportasi" | "rehab";
 
+/** "Tko sam ja?": isti blok na početnoj, /o-meni i stranicama skupina (rehabilitacija ima svoju inačicu). */
+export type TrainerIntro = {
+  bio: string;
+  /** citat preko ruba fotke, dva retka */
+  quote: [string, string];
+  /** podnaslov iznad dvije točke */
+  sub: string;
+  points: { title: string; text: string }[];
+};
+
+export type FaqItem = { q: string; a: string };
+
 export type AudienceInfo = {
   id: Audience;
+  /** zasebna stranica skupine: /usluge/{slug} */
+  slug: string;
   /** naziv skupine: kartice, tabovi, filteri bloga */
   short: string;
+  /** puni naziv iznad naslova stranice */
+  label: string;
   /** lokativ za podnaslove: "Video o {about}" */
   about: string;
-  /** veliki naslov u Uslugama, dva retka */
-  title: [string, string];
+  /** veliki naslov stranice skupine, redak po retku */
+  title: string[];
+  /** "Naslov" iz dokumenta: rečenica ispod velikog naslova */
   lead: string;
-  /** velika fotka u sekciji Usluge */
+  /** velika fotka na vrhu stranice skupine */
   photo: Photo;
   /** kartica u sekciji "Za koga je trening?" */
   card: Photo;
   /** poster videa dok skupina nema svoj video */
   poster: Photo;
-  /** tekst kartice i specifikacija u Uslugama */
   pick: {
+    /** tekst kartice */
     text: string;
     focus: string;
     for: string;
   };
+  /** "Za 6 mjeseci od danas…": četiri ishoda */
+  outcomes: { title: string; items: { title: string; text: string }[] };
+  /** koraci suradnje i rečenica ispod njih */
+  steps: { title: string; text: string }[];
+  stepsNote: string;
+  /** vlastita inačica "Tko sam ja?"; bez nje vrijedi trainer iz site.ts */
+  trainer?: TrainerIntro;
+  faq: FaqItem[];
   /** kratki video; null dok ga Gabrijel ne snimi */
   video: { src: string; poster: string } | null;
-  method: { title: string; text: string }[];
   newsletter: string;
 };
 
@@ -70,11 +94,6 @@ export type Program = {
 export type Stat =
   | { kind: "text"; value: string; label: string; short?: string }
   | { kind: "count"; value: number; label: string; short?: string };
-
-export type AboutPoint = {
-  title: string;
-  text: string;
-};
 
 export type Review = {
   quote: string;

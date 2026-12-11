@@ -1,7 +1,6 @@
 import googleJson from "./google-reviews.json";
 import { galleryPhotos, photos } from "./photos";
 import type {
-  AboutPoint,
   Audience,
   ContactLink,
   GalleryItem,
@@ -10,37 +9,39 @@ import type {
   Program,
   Review,
   Stat,
+  TrainerIntro,
 } from "./types";
 
 export const siteName = "Performance Conditioning";
 
-// Glavna navigacija; kontakt je u headeru gumb "Javi se", a u mobilnom izborniku zadnja stavka.
+// Glavna navigacija: svaka stavka je zasebna stranica. Kontakt je u headeru
+// gumb "Javi se", a u mobilnom izborniku zadnja stavka.
 export const nav: NavItem[] = [
-  { id: "usluge", label: "Usluge" },
-  { id: "programi", label: "Programi" },
-  { id: "o-meni", label: "O meni" },
-  { id: "recenzije", label: "Recenzije" },
-  { id: "blog", label: "Blog" },
-  { id: "galerija", label: "Galerija" },
+  { to: "/", label: "Početna" },
+  { to: "/usluge", label: "Usluge" },
+  { to: "/programi", label: "Programi" },
+  { to: "/o-meni", label: "O meni" },
+  { to: "/recenzije", label: "Recenzije" },
+  { to: "/blog", label: "Blog" },
+  { to: "/galerija", label: "Galerija" },
 ];
 
-export const contactNav: NavItem = { id: "kontakt", label: "Kontakt" };
+export const contactNav: NavItem = { to: "/kontakt", label: "Kontakt" };
 
+// Naslov i opis iz Gabrijelovog dokumenta (bez podnaslova).
 export const hero = {
-  // dva bloka naslova, drugi uvučen udesno; svaki redak se zasebno podiže
+  // redak po retku; drugi blok uvučen udesno
   title: [
-    ["Bolja", "izvedba."],
-    ["Manje", "ozljeda."],
+    ["Poboljšaj svoje", "sportske performanse"],
+    ["i ostvari svoj", "puni potencijal."],
   ],
-  third: "Struktura treninga.",
-  lead: "Poboljšaj svoje sportske performanse i riješi se ozljeda. Rad s djecom sportašima, sportašima i rehabilitacija ozljeda.",
-  cta: "Želim biti bolji sportaš",
+  lead: "Rad s djecom sportašima, sportašima i rehabilitacija ozljeda.",
+  cta: "Dogovori prvi razgovor",
   secondary: "Za koga je trening",
 };
 
 export const startHere = {
   title: ["Za koga je", "trening?"],
-  lead: "Odaberi što te zanima i stranica će ti prvo pokazati video, članke i način rada za tu skupinu.",
 };
 
 export const stats: Stat[] = [
@@ -67,24 +68,23 @@ export const programs: Program[] = [
   },
 ];
 
-export const about: AboutPoint[] = [
-  {
-    title: "Obrazovanje",
-    text: "Magistar sam kineziologije s iskustvom i bogatim znanjem iz kineziologije i sportskog treninga.",
-  },
-  {
-    title: "Rad s klijentima",
-    text: "Vjerujem da je svaki klijent jedinstven, pa je tako i moj pristup treningu – prilagođen vašim ciljevima i razini iskustva.",
-  },
-  {
-    title: "Rezultati",
-    text: "Neki moji klijenti postignu značajne rezultate već nakon par tjedana. Nekima treba više vremena. Svatko ima svoj tempo.",
-  },
-];
-
-// Citat ispod uvoda u sekciji O meni, dva retka.
-// TODO: potvrditi tekst s Gabrijelom
-export const aboutQuote = ["Struktura iz znanosti,", "rezultati na terenu."];
+// "Tko sam ja?" iz Gabrijelovog dokumenta: početna, /o-meni i stranice skupina
+// (rehabilitacija ima svoju inačicu u audiences.ts).
+export const trainer: TrainerIntro = {
+  bio: "Magistar kineziologije, usmjeren na kondicijsku pripremu i razvoj sportskih sposobnosti. U svom radu povezujem znanstvene informacije, praktično iskustvo i individualni pristup kako bih svakom sportašu omogućio kvalitetan i dugoročan napredak.",
+  quote: ["Struktura iz znanosti,", "rezultati na terenu."],
+  sub: "Znanstveno utemeljene informacije uz praktičan pristup.",
+  points: [
+    {
+      title: "Jednostavan pristup treningu",
+      text: "Iz iskustva znam da kvalitetan trening ne mora biti kompliciran. Svaka vježba i metoda moraju imati jasnu svrhu i cilj, a naglasak je uvijek na razumijevanju i primjeni osnovnih principa treninga, bez nepotrebnog kompliciranja.",
+    },
+    {
+      title: "Strukturiran plan i program rada",
+      text: "Kvalitetan napredak zahtijeva dobro strukturiran plan i program rada. Trening planiram prema jasno definiranim ciljevima, uz postupnu progresiju opterećenja, praćenje rezultata i prilagodbu programa na temelju informacija koje dobivam od sportaša.",
+    },
+  ],
+};
 
 // Ručno odabrane recenzije. Svježe s Googlea (scripts/fetch-google-reviews.mjs)
 // idu ispred njih; ista osoba se ne prikazuje dvaput.

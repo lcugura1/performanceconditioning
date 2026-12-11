@@ -63,7 +63,8 @@
       transition: transform 0.4s var(--ease);
     }
 
-    &:hover {
+    &:hover,
+    &[aria-current="page"] {
       color: var(--text);
 
       &::after {

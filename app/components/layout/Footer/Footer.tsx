@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { contact, contactNav, nav, siteName } from "~/content/site";
-import { scrollToSection } from "~/lib/scroll-to";
 import { Logo } from "../Logo/Logo";
 import "./Footer.scss";
 
@@ -16,20 +15,15 @@ const social = [
 
 /** Kompaktno, centrirano podnožje: logo, podnaslov, navigacija, kontakt, mreže, ©. */
 export function Footer() {
-  // Na početnoj stranici glatko skrolaj; drugdje pusti Link da navigira na /#id.
-  const goTo = (id: string) => (e: React.MouseEvent) => {
-    if (scrollToSection(id)) e.preventDefault();
-  };
-
   return (
     <footer className="foot">
       <div className="wrap foot__in">
-        <Logo onClick={goTo("top")} />
+        <Logo />
         <p className="foot__sub">Kondicijski trener · Zagreb · uživo i online</p>
 
         <nav className="foot__nav" aria-label="Podnožje">
           {[...nav, contactNav].map((item) => (
-            <Link key={item.id} to={`/#${item.id}`} onClick={goTo(item.id)}>
+            <Link key={item.to} to={item.to}>
               {item.label}
             </Link>
           ))}

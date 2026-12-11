@@ -19,7 +19,8 @@ const revealBootstrap = `document.documentElement.classList.add("js-reveal")`;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hr">
+    // suppressHydrationWarning: revealBootstrap namjerno dodaje klasu prije Reacta
+    <html lang="hr" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

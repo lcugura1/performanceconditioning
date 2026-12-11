@@ -1,0 +1,139 @@
+// Okvir s crno-bijelom fotkom preko iste, zamućene i potamnjene fotke
+.ct {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2rem, 5vh, 4rem) var(--gutter);
+  overflow: hidden;
+  @include fits-screen;
+
+  @include above(tablet) {
+    padding-block: clamp(1rem, 3svh, 3rem);
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.05) brightness(0.45) blur(2px);
+      transform: scale(1.05);
+    }
+  }
+
+  &__panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size; // naslov se mjeri prema širini okvira
+    flex: 1;
+    width: 100%;
+    max-width: calc(120rem - 2 * var(--gutter)); // rubovi kao .wrap
+    margin: 0 auto;
+    padding: clamp(1.25rem, min(4.5vw, 6svh), 4rem);
+    overflow: hidden;
+
+    > img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .grid-ov {
+      z-index: -1;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(11, 11, 11, 0.45), rgba(11, 11, 11, 0.25) 40%, rgba(11, 11, 11, 0.85));
+    }
+  }
+
+  // Naslov u dva stupca: "Pošaljite mi poruku" lijevo, "već danas." niže desno
+  &__h {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    // "Pošaljite" mora stati u pola okvira
+    font-size: clamp(2.5rem, min(7.6vw, 7cqi, 10svh), 7rem);
+
+    @include below(phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__l {
+    grid-column: 1;
+  }
+
+  &__r {
+    grid-column: 2;
+    justify-self: end;
+    margin-top: 0.55em;
+    text-align: right;
+
+    @include below(phone) {
+      grid-column: 1;
+      margin-top: 0.15em;
+    }
+  }
+
+  &__mid {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: clamp(1rem, 3svh, 3rem);
+
+    @include below(tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.6rem, 1.6svh, 1.1rem);
+
+    p {
+      margin: 0 0 0.5rem;
+      font: 500 0.8125rem/1.5 var(--font-sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #dcdcda;
+    }
+
+    // polja preko fotke: svjetlije oznake, placeholder i crta
+    .ufield {
+      border-color: on-dark(0.45);
+
+      span {
+        color: #c9c9c7;
+      }
+
+      input::placeholder {
+        color: #9a9a98;
+      }
+    }
+
+    .pill {
+      align-self: flex-start;
+      margin-top: clamp(0.25rem, 1svh, 1rem);
+    }
+  }
+
+  // p.ct__sent ima prednost pred .ct__form p
+  .ct__form &__sent {
+    font-size: 1.1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
