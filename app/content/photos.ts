@@ -34,7 +34,9 @@ const fallback = {
   heroGym: {
     src: "/images/hero-gym.jpg",
     alt: "Trener Gabrijel u teretani, prekriženih ruku",
-    position: "62% 30%",
+    // na širokim ekranima (34" 21:9) fotka se reže gore i dolje; glava je pri
+    // vrhu, pa sidro ide skroz gore i rez ide na pozadinu ispod kartice brojki
+    position: "62% 5%",
   }, // 10
   programGym: {
     src: "/images/program-gym.jpg",
